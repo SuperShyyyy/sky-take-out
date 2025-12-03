@@ -2,10 +2,17 @@ server:
   port: 8080
 
 spring:
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
   profiles:
     active: dev
   main:
     allow-circular-references: true
+
   datasource:
     druid:
       driver-class-name: ${sky.datasource.driver-class-name}
@@ -13,27 +20,30 @@ spring:
       username: ${sky.datasource.username}
       password: ${sky.datasource.password}
 
+  config:
+    import: "optional:application-secret.yml"   # 引入私密 YAML
+
 mybatis:
-  #mapper配置文件
   mapper-locations: classpath:mapper/*.xml
   type-aliases-package: com.sky.entity
   configuration:
-    #开启驼峰命名
     map-underscore-to-camel-case: true
 
 logging:
   level:
-    com:
-      sky:
-        mapper: debug
-        service: info
-        controller: info
+    com.sky.mapper: debug
+    com.sky.service: info
+    com.sky.controller: info
 
 sky:
   jwt:
-    # 设置jwt签名加密时使用的秘钥
     admin-secret-key: itcast
-    # 设置jwt过期时间
     admin-ttl: 7200000
-    # 设置前端传递过来的令牌名称
     admin-token-name: token
+
+  aliyun:
+    oss:
+      endpoint: oss-cn-beijing.aliyuncs.com
+      bucket-name: sky-zws-itcast
+      access-key-id: LTAI5tMFrCcdaiNr85LzRTAT
+      access-key-secret: ${aliyun.secret.key}

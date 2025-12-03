@@ -51,7 +51,7 @@ public class CategoryController {
         return Result.success(pageResult);
     }
 
-    /**
+    /*
      * 删除分类
      * @param id
      * @return
@@ -69,6 +69,7 @@ public class CategoryController {
      * @param categoryDTO
      * @return
      */
+
     @PutMapping
     @ApiOperation("修改分类")
     public Result<String> update(@RequestBody CategoryDTO categoryDTO){
@@ -94,6 +95,7 @@ public class CategoryController {
      * @param type
      * @return
      */
+
     @GetMapping("/list")
     @ApiOperation("根据类型查询分类")
     public Result<List<Category>> list(Integer type){
