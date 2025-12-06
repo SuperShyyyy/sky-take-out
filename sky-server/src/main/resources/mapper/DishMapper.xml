@@ -7,12 +7,32 @@
         values (#{name}, #{categoryId}, #{price}, #{status}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser}, #{image}, #{description})
     </insert>
     <select id="pageQuery" resultType="com.sky.vo.DishVO">
-        select d.*,c.name as categoryName from dish d left outer join category c on d.id=c.id
+        select d.*,c.name as categoryName from dish d left outer join category c on d.category_id = c.id
         <where>
-            <if test="name!=null"> and d.name like '%${name}%'</if>
+            <if test="name!=null"> and d.name like concat('%', #{name}, '%')</if>
             <if test="categoryId!=null"> and d.category_id=#{categoryId}</if>
-            <if test="status!=null"> and d.status=1</if>
+            <if test="status!=null"> and d.status=#{status}</if>
         </where>
             order by d.create_time desc
     </select>
+    <delete id="deleteByIds">
+        delete from dish where id in
+        <foreach collection="ids" open="(" separator="," close=")" item="id">
+            #{id}
+        </foreach>
+    </delete>
+    <update id="update">
+        update dish
+        <set>
+            <if test="name!=null">name = #{name},</if>
+            <if test="categoryId!=categoryId">category_id = #{categoryId},</if>
+            <if test="price!=price">price = #{price},</if>
+            <if test="status!=status">status = #{status},</if>
+            <if test="image!=image">image = #{image},</if>
+            <if test="description!=description">description = #{description},</if>
+          <if test="updateTime !=null">  update_time = #{updateTime},</if>
+            <if test="updateUser !=null">  update_user = #{updateUser},</if>
+        </set>
+        where id=#{id}
+    </update>
 </mapper>

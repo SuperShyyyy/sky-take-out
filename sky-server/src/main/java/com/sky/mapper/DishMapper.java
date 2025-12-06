@@ -10,6 +10,8 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface DishMapper {
 
@@ -30,4 +32,11 @@ public interface DishMapper {
     Dish getById(Long id);
     @Delete("delete from dish where id = #{id}")
     void deleteById(Long id);
+
+    /*
+    * 通过集合批量删除
+    */
+    void deleteByIds(List<Long> ids);
+
+    void update(Dish dish);
 }
