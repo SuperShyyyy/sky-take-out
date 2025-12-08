@@ -2,7 +2,6 @@ server:
   port: 8080
 
 spring:
-
   servlet:
     multipart:
       max-file-size: 50MB
@@ -22,6 +21,12 @@ spring:
 
   config:
     import: "optional:application-secret.yml"   # 引入私密 YAML
+
+  redis:
+      host: ${sky.redis.host}
+      port: ${sky.redis.port}
+#      password: ${sky.redis.password}
+      database: ${sky.redis.database}
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
