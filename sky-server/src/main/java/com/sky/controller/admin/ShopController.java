@@ -16,8 +16,8 @@ public class ShopController {
     public static final String KEY = "SHOP_STATUS";
     @Autowired
     private RedisTemplate<String ,Integer> redisTemplate;
-    @GetMapping
-    @ApiOperation("admin获取店铺营业状态")
+    @GetMapping("/status")
+    @ApiOperation("获取店铺营业状态")
     public Result getStatus(){
         Integer status =redisTemplate.opsForValue().get(KEY);
         status = (status == null) ? 0 : status; // 默认打烊

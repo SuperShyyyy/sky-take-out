@@ -18,7 +18,7 @@ public class ShopController {
    public static final String KEY = "SHOP_STATUS";
     @Autowired
     private RedisTemplate<String ,Integer> redisTemplate;
-    @GetMapping
+    @GetMapping("/status")
     @ApiOperation("user查询店铺营业状态")
     public Result getStatus(){
         Integer status = redisTemplate.opsForValue().get(KEY);
