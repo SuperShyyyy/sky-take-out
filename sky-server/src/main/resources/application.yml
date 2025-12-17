@@ -45,10 +45,15 @@ sky:
     admin-secret-key: itcast
     admin-ttl: 7200000
     admin-token-name: token
-
+    user-secret-key: itheima
+    user-ttl: 7200000
+    user-token-name: authentication
   aliyun:
     oss:
       endpoint: oss-cn-beijing.aliyuncs.com
-      bucket-name: sky-zws-itcast
-      access-key-id: LTAI5tMFrCcdaiNr85LzRTAT
+      bucket-name: ${aliyun.bucket-name}
+      access-key-id: ${aliyun.access.key}
       access-key-secret: ${aliyun.secret.key}
+  wechat:
+    appid: ${wechat.appid}
+    secret: ${wechat.secret}
