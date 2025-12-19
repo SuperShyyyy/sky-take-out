@@ -65,4 +65,5 @@ public interface SetmealMapper {
     void update(Setmeal setmeal);
 
     Integer countByCategoryId(Long id);
+
 }
