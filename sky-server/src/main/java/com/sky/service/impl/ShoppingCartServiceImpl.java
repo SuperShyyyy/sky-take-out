@@ -78,4 +78,33 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
         return list;
     }
+    @Override
+    public void clean() {
+        Long userId = BaseContext.getCurrentId();
+        shoppingCartMapper.deleteByUserId(userId);
+    }
+    @Override
+    public void sub(ShoppingCartDTO shoppingCartDTO){
+        Long userId = BaseContext.getCurrentId();
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
+        shoppingCart.setUserId(userId);
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if(list != null && !list.isEmpty()){
+            ShoppingCart cart = list.get(0);
+            if(cart.getNumber()<=1){
+                //删除
+                shoppingCartMapper.deleteById(cart.getId());
+                log.info("删除成功");
+            }
+            else{
+                // 减一
+                cart.setNumber(cart.getNumber()-1);
+                shoppingCartMapper.updateNumberById(cart);
+                log.info("商品数量-1");
+            }
+        } else {
+            log.warn("购物车中不存在该商品: {}", shoppingCartDTO);
+        }
+    }
 }
