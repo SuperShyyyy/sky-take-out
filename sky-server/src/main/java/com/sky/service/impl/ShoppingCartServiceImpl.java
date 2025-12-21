@@ -70,4 +70,12 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             log.info("购物车数据：{}", shoppingCart);
         }
     }
+    @Override
+    public List<ShoppingCart> list(){
+        log.info("查看购物车");
+        Long id = BaseContext.getCurrentId();
+        ShoppingCart shoppingCart = ShoppingCart.builder().userId( id).build();
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        return list;
+    }
 }
