@@ -8,7 +8,7 @@ public class HomeController {
 
     @GetMapping(value = "/", produces = "text/plain;charset=UTF-8")
     public String home() {
-        return "杨楠大sb 哈哈";
+        return "test";
     }
 
     @GetMapping("/ping")
