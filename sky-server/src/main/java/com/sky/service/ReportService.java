@@ -11,6 +11,6 @@ public interface ReportService {
     TurnoverReportVO getTurnoverStatistics(LocalDate begin, LocalDate end);
 
     OrderReportVO getOrderStatistics(LocalDate begin, LocalDate end);
-
+    //导出营业数据报表
     void exportBusinessData(HttpServletResponse response) throws IOException;
 }
